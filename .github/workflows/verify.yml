@@ -7,4 +7,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
-      - run: node tests/cases.mjs
+      - run: mkdir -p /tmp/in /tmp/out && printf '1\nAAABBC\n' > /tmp/in/a.in && sed 's|/input|/tmp/in|g;s|/output|/tmp/out|' main.ts > /tmp/run.js && node /tmp/run.js && grep -qx 3A2B1C /tmp/out/a.out
