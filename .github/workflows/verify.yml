@@ -8,3 +8,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - run: mkdir -p /tmp/in /tmp/out && printf '1\nAAABBC\n' > /tmp/in/a.in && sed 's|/input|/tmp/in|g;s|/output|/tmp/out|' main.ts > /tmp/run.js && node /tmp/run.js && grep -qx 3A2B1C /tmp/out/a.out
+# smoke test only; full tests kept out of repo for golf size
